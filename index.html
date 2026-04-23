@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Bashira Shaik | Full Stack Developer</title>
+<meta name="description" content="Portfolio of Bashira Shaik - Full Stack Developer skilled in MERN stack, Java, and modern web technologies."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;--text:#f0f0f8;--text2:#9999bb;--accent:#4f8ef7;--accent2:#7b5ea7;--card:#16161f;--border:#ffffff12;--shadow:0 8px 32px #0008;}
+[data-theme="light"]{--bg:#f5f5fa;--bg2:#eeeef5;--bg3:#e0e0ec;--text:#0a0a1a;--text2:#555577;--card:#ffffff;--border:#00000012;--shadow:0 8px 32px #0002;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s;}
+a{color:var(--accent);text-decoration:none;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:var(--bg)cc;backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 2rem;}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.nav-logo{font-weight:800;font-size:1.2rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--text2);font-size:.9rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-right{display:flex;gap:1rem;align-items:center;}
+#themeBtn{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.4rem .8rem;border-radius:20px;cursor:pointer;font-size:.85rem;transition:all .2s;}
+#themeBtn:hover{border-color:var(--accent);color:var(--accent);}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,#4f8ef720,transparent 70%);pointer-events:none;}
+.hero-avatar{width:130px;height:130px;border-radius:50%;border:3px solid var(--accent);object-fit:cover;margin-bottom:1.5rem;box-shadow:0 0 40px #4f8ef740;animation:floatAnim 4s ease-in-out infinite;}
+@keyframes floatAnim{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.15;margin-bottom:.75rem;}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-title{font-size:1.1rem;color:var(--text2);margin-bottom:1.5rem;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;}
+.btn{padding:.75rem 1.75rem;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .25s;border:none;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 20px #4f8ef740;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 28px #4f8ef760;}
+.btn-outline{background:transparent;border:1.5px solid var(--accent);color:var(--accent);}
+.btn-outline:hover{background:var(--accent)10;transform:translateY(-2px);}
+.hero-socials{display:flex;gap:1.2rem;justify-content:center;}
+.hero-socials a{color:var(--text2);font-size:.9rem;display:flex;align-items:center;gap:.4rem;transition:color .2s;}
+.hero-socials a:hover{color:var(--accent);}
+
+/* SECTIONS */
+section{padding:5rem 2rem;}
+.container{max-width:1100px;margin:auto;}
+.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:var(--accent);margin-bottom:.5rem;}
+.section-title{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;margin-bottom:3rem;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.about-text p{color:var(--text2);line-height:1.8;margin-bottom:1rem;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;}
+.stat-card .num{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-card .lbl{color:var(--text2);font-size:.85rem;margin-top:.25rem;}
+
+/* SKILLS */
+.skills-bg{background:var(--bg2);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;}
+.skill-cat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;}
+.skill-cat h3{font-size:.95rem;font-weight:700;margin-bottom:1rem;color:var(--accent);}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:.3rem .8rem;border-radius:20px;font-size:.8rem;transition:all .2s;}
+.tag:hover{border-color:var(--accent);color:var(--accent);}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:all .3s;position:relative;overflow:hidden;}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.project-card:hover{transform:translateY(-4px);border-color:var(--accent)40;box-shadow:var(--shadow);}
+.project-card h3{font-size:1.1rem;font-weight:700;margin-bottom:.75rem;}
+.project-card p{color:var(--text2);font-size:.88rem;line-height:1.7;margin-bottom:1rem;}
+.project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem;}
+.project-links{display:flex;gap:.75rem;}
+.plink{font-size:.82rem;font-weight:600;padding:.4rem .9rem;border-radius:6px;transition:all .2s;}
+.plink-gh{background:var(--bg3);color:var(--text);}
+.plink-gh:hover{background:var(--accent);color:#fff;}
+.plink-live{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+.plink-live:hover{opacity:.9;}
+
+/* EDUCATION */
+.edu-bg{background:var(--bg2);}
+.timeline{position:relative;padding-left:2rem;}
+.timeline::before{content:'';position:absolute;left:.5rem;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2));}
+.titem{position:relative;margin-bottom:2.5rem;}
+.titem::before{content:'';position:absolute;left:-1.625rem;top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);}
+.titem h3{font-size:1rem;font-weight:700;}
+.titem .inst{color:var(--accent);font-size:.9rem;font-weight:600;margin:.2rem 0;}
+.titem .yr{color:var(--text2);font-size:.82rem;}
+
+/* CERTIFICATIONS */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:border-color .2s;}
+.cert-card:hover{border-color:var(--accent);}
+.cert-icon{font-size:1.5rem;}
+.cert-card p{font-size:.9rem;font-weight:600;}
+.cert-card span{font-size:.8rem;color:var(--text2);}
+
+/* CONTACT */
+.contact-bg{background:var(--bg2);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.contact-info p{color:var(--text2);margin-bottom:2rem;line-height:1.8;}
+.contact-links{display:flex;flex-direction:column;gap:1rem;}
+.clink{display:flex;align-items:center;gap:.75rem;padding:1rem 1.25rem;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.9rem;transition:all .2s;}
+.clink:hover{border-color:var(--accent);color:var(--accent);transform:translateX(4px);}
+.clink-icon{font-size:1.1rem;}
+form{display:flex;flex-direction:column;gap:1rem;}
+form input,form textarea{background:var(--card);border:1px solid var(--border);color:var(--text);padding:.85rem 1rem;border-radius:8px;font-family:inherit;font-size:.9rem;transition:border-color .2s;outline:none;}
+form input:focus,form textarea:focus{border-color:var(--accent);}
+form textarea{resize:vertical;min-height:120px;}
+form button{align-self:flex-start;}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--text2);font-size:.85rem;}
+
+/* ANIMATE */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* MOBILE */
+@media(max-width:768px){
+.nav-links{display:none;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:var(--bg);padding:1.5rem;border-bottom:1px solid var(--border);}
+.nav-links.open{display:flex;}
+.hamburger{display:block;}
+.about-grid,.contact-grid{grid-template-columns:1fr;}
+.hero h1{font-size:2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="nav-inner">
+  <div class="nav-logo">BS</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button id="themeBtn">☀️ Light</button>
+    <button class="hamburger" id="hamburger">☰</button>
+  </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div>
+  <img class="hero-avatar" src="./profile.jpg" alt="Bashira Shaik"/>
+  <h1>Hi, I'm <span>Bashira Shaik</span></h1>
+  <p class="hero-title">Full Stack Developer &nbsp;·&nbsp; MERN Stack &nbsp;·&nbsp; Java</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn btn-primary">View My Work</a>
+    <a href="#contact" class="btn btn-outline">Contact Me</a>
+  </div>
+  <div class="hero-socials">
+    <a href="https://github.com/basheershaik8121" target="_blank">⌥ GitHub</a>
+    <a href="https://www.linkedin.com/in/bashira-shaik-117244292/" target="_blank">in LinkedIn</a>
+    <a href="mailto:basheershaik8121@gmail.com">✉ Email</a>
+  </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Passionate and results-driven Software Developer with strong problem-solving skills and a solid foundation in Data Structures and Algorithms. Proficient in Java and committed to building efficient, scalable solutions.</p>
+      <p>Certified in full-stack web development with hands-on experience in modern frameworks. I enjoy turning complex problems into simple, elegant solutions — whether that's building a carpooling platform or a food delivery app.</p>
+      <p>📍 Andhra Pradesh, India &nbsp;|&nbsp; 📞 +91 6300660171</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="num">5+</div><div class="lbl">Projects Built</div></div>
+      <div class="stat-card"><div class="num">3+</div><div class="lbl">Years Learning</div></div>
+      <div class="stat-card"><div class="num">3</div><div class="lbl">Certifications</div></div>
+      <div class="stat-card"><div class="num">MERN</div><div class="lbl">Stack Expert</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-bg">
+<div class="container">
+  <div class="section-label">Skills</div>
+  <h2 class="section-title">What I Work With</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-cat">
+      <h3>Languages</h3>
+      <div class="skill-tags">
+        <span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">HTML</span><span class="tag">CSS</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <h3>Frameworks</h3>
+      <div class="skill-tags">
+        <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <h3>Databases</h3>
+      <div class="skill-tags">
+        <span class="tag">MongoDB</span><span class="tag">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <h3>Tools</h3>
+      <div class="skill-tags">
+        <span class="tag">GitHub</span><span class="tag">Postman</span><span class="tag">Vercel</span><span class="tag">Render</span><span class="tag">Excel</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <h3>Soft Skills</h3>
+      <div class="skill-tags">
+        <span class="tag">Problem-Solving</span><span class="tag">Analytical Thinking</span><span class="tag">Team Collaboration</span><span class="tag">Time Management</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container">
+  <div class="section-label">Projects</div>
+  <h2 class="section-title">Things I've Built</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <h3>🚗 RideMate</h3>
+      <p>A full-stack carpooling platform built with the MERN stack. Connects riders and passengers for shared travel — reducing costs and promoting eco-friendly commuting.</p>
+      <div class="project-tags">
+        <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Express</span><span class="tag">Nodemailer</span>
+      </div>
+      <div class="project-links">
+        <a class="plink plink-gh" href="https://github.com/basheershaik8121/RideMate" target="_blank">GitHub</a>
+        <a class="plink plink-live" href="https://ride-mate-eight.vercel.app" target="_blank">Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <h3>🍔 Food Delivery App</h3>
+      <p>A full-stack food delivery web application with user authentication, real-time order tracking, and a secure payment gateway. Built with MERN stack.</p>
+      <div class="project-tags">
+        <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Express</span><span class="tag">Payment Gateway</span>
+      </div>
+      <div class="project-links">
+        <a class="plink plink-gh" href="https://github.com/basheershaik8121/my-fullstack-project" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <h3>⛳ GreenCard Golf</h3>
+      <p>A subscription-based golf SaaS platform with score tracking, monthly draw system, charity contributions, and dual dashboards for users and admins.</p>
+      <div class="project-tags">
+        <span class="tag">Next.js</span><span class="tag">JavaScript</span><span class="tag">Supabase</span><span class="tag">Stripe</span>
+      </div>
+      <div class="project-links">
+        <a class="plink plink-gh" href="https://github.com/basheershaik8121/greencard-golf" target="_blank">GitHub</a>
+        <a class="plink plink-live" href="https://greencard-golf.vercel.app" target="_blank">Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <h3>📅 Daily Planner</h3>
+      <p>A clean, minimal daily task planner web app to organize and track your daily activities efficiently.</p>
+      <div class="project-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+      </div>
+      <div class="project-links">
+        <a class="plink plink-gh" href="https://github.com/basheershaik8121/My-daily-planner" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="edu-bg">
+<div class="container">
+  <div class="section-label">Education</div>
+  <h2 class="section-title">Academic Journey</h2>
+  <div class="timeline reveal">
+    <div class="titem">
+      <h3>B.Tech in Computer Science & Engineering (Data Science)</h3>
+      <div class="inst">Gayatri Vidya Parishad College of Engineering (Autonomous)</div>
+      <div class="yr">Aug 2023 – Apr 2026 (Expected)</div>
+    </div>
+    <div class="titem">
+      <h3>Diploma in Computer Engineering</h3>
+      <div class="inst">Sri YVS &amp; BRM Polytechnic College, Mukteswaram</div>
+      <div class="yr">Dec 2020 – Jun 2023</div>
+    </div>
+    <div class="titem">
+      <h3>X Class — SSC Board</h3>
+      <div class="inst">ZPP Boys High School, Amalapuram</div>
+      <div class="yr">2019 – 2020</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+<div class="container">
+  <div class="section-label">Achievements</div>
+  <h2 class="section-title">Certifications &amp; Awards</h2>
+  <div class="cert-grid reveal">
+    <div class="cert-card">
+      <div class="cert-icon">☕</div>
+      <div><p>Java Programming</p><span>Certified by edX</span></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🌐</div>
+      <div><p>Full-Stack Web Development Bootcamp</p><span>Certified by Udemy</span></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎖️</div>
+      <div><p>NCC 'A' Certificate</p><span>Junior Division, Army Wing — 2 Years</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+<div class="container">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="contact-grid reveal">
+    <div class="contact-info">
+      <p>I'm currently open to internship opportunities and exciting projects. Whether you have a question or just want to say hi, my inbox is always open!</p>
+      <div class="contact-links">
+        <a class="clink" href="mailto:basheershaik8121@gmail.com"><span class="clink-icon">✉️</span> basheershaik8121@gmail.com</a>
+        <a class="clink" href="tel:+916300660171"><span class="clink-icon">📞</span> +91 6300660171</a>
+        <a class="clink" href="https://www.linkedin.com/in/bashira-shaik-117244292/" target="_blank"><span class="clink-icon">💼</span> LinkedIn Profile</a>
+        <a class="clink" href="https://github.com/basheershaik8121" target="_blank"><span class="clink-icon">⌥</span> GitHub Profile</a>
+      </div>
+    </div>
+    <form id="contactForm">
+      <input type="text" id="fname" placeholder="Your Name" required/>
+      <input type="email" id="femail" placeholder="Your Email" required/>
+      <input type="text" id="fsubject" placeholder="Subject"/>
+      <textarea id="fmessage" placeholder="Your message..."></textarea>
+      <button type="submit" class="btn btn-primary">Send Message ✉️</button>
+    </form>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed &amp; Built by <strong>Bashira Shaik</strong> &nbsp;·&nbsp; © 2025 &nbsp;·&nbsp; Made with ❤️ in Andhra Pradesh, India</p>
+</footer>
+
+<script>
+// THEME TOGGLE
+const btn=document.getElementById('themeBtn');
+const html=document.documentElement;
+btn.addEventListener('click',()=>{
+  const dark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',dark?'light':'dark');
+  btn.textContent=dark?'🌙 Dark':'☀️ Light';
+});
+
+// HAMBURGER
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ACTIVE NAV LINK
+const sections=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)current=s.id;});
+  navAs.forEach(a=>{
+    a.style.color=a.getAttribute('href')==='#'+current?'var(--accent)':'';
+  });
+});
+
+// CONTACT FORM
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('fname').value;
+  const email=document.getElementById('femail').value;
+  const subject=document.getElementById('fsubject').value;
+  const msg=document.getElementById('fmessage').value;
+  window.location.href=`mailto:basheershaik8121@gmail.com?subject=${encodeURIComponent(subject||'Portfolio Contact')}&body=${encodeURIComponent('From: '+name+' ('+email+')\n\n'+msg)}`;
+});
+</script>
+</body>
+</html>
